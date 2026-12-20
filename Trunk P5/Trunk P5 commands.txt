@@ -1,0 +1,67 @@
+PRACTICAL 5: TRUNK
+
+VPC3:
+ip 192.168.10.1/24
+save
+
+VPC4:
+ip 192.168.10.2/24
+save
+
+VPC5:
+ip 192.168.20.1/24
+save
+
+VPC6:
+ip 192.168.20.2/24
+save
+
+SW1:
+enable
+configure terminal
+hostname SW1
+vlan 10
+name SALES
+exit
+vlan 20
+name HR
+exit
+interface e0/0
+switchport mode access
+switchport access vlan 10
+exit
+interface e0/1
+switchport mode access
+switchport access vlan 20
+exit
+interface e0/2
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+end
+write memory
+
+SW2:
+enable
+configure terminal
+hostname SW2
+vlan 10
+name SALES
+exit
+vlan 20
+name HR
+exit
+interface e0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface e0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface e0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+exit
+end
+write memory
