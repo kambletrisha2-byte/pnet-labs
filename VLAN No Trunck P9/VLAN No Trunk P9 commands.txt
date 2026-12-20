@@ -1,0 +1,53 @@
+PRACTICAL 9: MULTIPLE VLANS WITHOUT TRUNK
+
+PC1:
+ip 192.168.10.2/24 192.168.10.1
+save
+
+PC2:
+ip 192.168.20.2/24 192.168.20.1
+save
+
+SW1:
+enable
+configure terminal
+hostname SW1
+vlan 10
+name SALES
+exit
+vlan 20
+name HR
+exit
+interface e0/0
+switchport mode access
+switchport access vlan 10
+exit
+interface e0/1
+switchport mode access
+switchport access vlan 20
+exit
+interface e0/2
+switchport mode access
+switchport access vlan 10
+exit
+interface e0/3
+switchport mode access
+switchport access vlan 20
+exit
+end
+write memory
+
+R1:
+enable
+configure terminal
+hostname R1
+interface fa0/0
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+exit
+interface fa1/0
+ip address 192.168.20.1 255.255.255.0
+no shutdown
+exit
+end
+write memory
