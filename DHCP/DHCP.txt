@@ -1,0 +1,55 @@
+PRACTICAL 3: DHCP
+
+PC1:
+ip dhcp
+show ip
+save
+
+PC2:
+ip dhcp
+show ip
+save
+
+R1:
+enable
+configure terminal
+hostname R1
+interface fa0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface fa1/0
+ip address 10.0.0.1 255.255.255.252
+no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.2
+ip dhcp excluded-address 192.168.1.1 192.168.1.9
+ip dhcp pool LAN1
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8
+exit
+end
+write memory
+
+R2:
+enable
+configure terminal
+hostname R2
+interface fa0/0
+ip address 10.0.0.2 255.255.255.252
+no shutdown
+exit
+interface fa1/0
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 10.0.0.1
+ip dhcp excluded-address 192.168.2.1 192.168.2.9
+ip dhcp pool LAN2
+network 192.168.2.0 255.255.255.0
+default-router 192.168.2.1
+dns-server 8.8.8.8
+exit
+end
+write memory
