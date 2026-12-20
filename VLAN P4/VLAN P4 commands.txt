@@ -1,0 +1,38 @@
+PRACTICAL 4: VLAN
+
+PC1:
+ip 192.168.10.1/24
+save
+
+PC2:
+ip 192.168.10.2/24
+save
+
+PC3:
+ip 192.168.20.1/24
+save
+
+PC4:
+ip 192.168.20.2/24
+save
+
+SW1:
+enable
+configure terminal
+hostname SW1
+vlan 10
+name SALES
+exit
+vlan 20
+name HR
+exit
+interface range e0/0 - 1
+switchport mode access
+switchport access vlan 10
+exit
+interface range e0/2 - 3
+switchport mode access
+switchport access vlan 20
+exit
+end
+write memory
